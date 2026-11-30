@@ -111,6 +111,25 @@ const config = {
         style: 'dark',
         copyright: 'page2401/docusaurus-v3 · Static Site Generator Benchmark Suite',
       },
+      prism: {
+        magicComments: [
+          {
+            className: 'theme-code-block-highlighted-line',
+            line: 'highlight-next-line',
+            block: { start: 'highlight-start', end: 'highlight-end' },
+          },
+          {
+            className: 'code-block-diff-remove-line',
+            line: 'diff-remove-next-line',
+            block: { start: 'diff-remove-start', end: 'diff-remove-end' },
+          },
+          {
+            className: 'code-block-diff-add-line',
+            line: 'diff-add-next-line',
+            block: { start: 'diff-add-start', end: 'diff-add-end' },
+          },
+        ],
+      },
     }),
 }
 

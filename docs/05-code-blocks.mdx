@@ -55,9 +55,25 @@ export function normalizeBase(rawBase: string): string {
 }
 ```
 
-## 3. 代码增删对比着色（Prism `diff` 局限与取舍）
+## 3. 代码增删对比着色：自定义 `prism.magicComments` 保留 TypeScript 词法高亮
 
-与基于 TextMate 语法叠加转换器的 Shiki / Expressive Code 不同，Docusaurus 默认的 Prism 引擎不支持开箱即用的 `// [!code --]` / `// [!code ++]` 双重着色：要么使用标准 `diff` 语言块获得 +/- 符号着色（代价是丢失 TypeScript 词法高亮），要么在 `docusaurus.config.js` 的 `themeConfig.prism.magicComments` 中自行注册红绿背景类名：
+Docusaurus 默认的纯 `diff` 语言块会丢失 TypeScript 词法高亮，但其独创的 **`themeConfig.prism.magicComments`** 允许注册自定义魔法注释块（本子站已注册 `diff-remove-start/end` 与 `diff-add-start/end`）——编译时自动剥离注释行，在渲染红绿增删边条的同时**100% 保留 Prism TypeScript 语法高亮**：
+
+```ts title="scripts/mount-subsite.ts (prism.magicComments 实测)" showLineNumbers
+export function mountSubsite(baseDir: string, subPath: string): string | null {
+  // diff-remove-start
+  const cleanRel = decodeURIComponent(subPath).replace(/\.\./g, '')
+  return `${baseDir}/${cleanRel}`
+  // diff-remove-end
+  // diff-add-start
+  const resolvedBase = path.resolve(baseDir)
+  const target = path.resolve(resolvedBase, decodeURIComponent(subPath).replace(/^\/+/, ''))
+  return target.startsWith(`${resolvedBase}${path.sep}`) ? target : null
+  // diff-add-end
+}
+```
+
+对照纯 `diff` 语言块（无内部 TS 关键字着色）：
 
 ```diff title="scripts/mount-subsite.patch"
  export function mountSubsite(baseDir: string, subPath: string): string | null {

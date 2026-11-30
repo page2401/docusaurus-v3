@@ -24,3 +24,19 @@
   overflow-y: hidden;
   padding: 0.25rem 0;
 }
+
+.code-block-diff-remove-line {
+  background-color: rgba(239, 68, 68, 0.16);
+  display: block;
+  margin: 0 calc(-1 * var(--ifm-pre-padding));
+  padding: 0 var(--ifm-pre-padding);
+  border-left: 3px solid #ef4444;
+}
+
+.code-block-diff-add-line {
+  background-color: rgba(16, 185, 129, 0.16);
+  display: block;
+  margin: 0 calc(-1 * var(--ifm-pre-padding));
+  padding: 0 var(--ifm-pre-padding);
+  border-left: 3px solid #10b981;
+}
